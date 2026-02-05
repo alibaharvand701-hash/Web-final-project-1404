@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هاویر کشت - پنل مدیریت</title>
+  <link rel="stylesheet" href="main-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- هدر -->
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-tractor"></i>
+        <h1>هاویر کشت</h1>
+      </div>
+      <div class="header-controls">
+        <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">
+          <i class="fas fa-moon"></i> حالت تاریک
+        </button>
+        <div class="user-info">
+          <span id="usernameDisplay"></span>
+          <button onclick="logout()" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> خروج
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <!-- سایدبار -->
+      <aside class="sidebar">
+        <div class="menu-section">
+          <h3><i class="fas fa-database"></i> داده‌های اولیه</h3>
+          <ul>
+            <li onclick="loadSection('cropYear')"><i class="fas fa-calendar"></i> سال زراعی</li>
+            <li onclick="loadSection('province')"><i class="fas fa-map"></i> استان</li>
+            <li onclick="loadSection('city')"><i class="fas fa-city"></i> شهرستان</li>
+            <li onclick="loadSection('village')"><i class="fas fa-home"></i> روستا</li>
+            <li onclick="loadSection('cars')"><i class="fas fa-car"></i> خودرو</li>
+            <li onclick="loadSection('driver')"><i class="fas fa-user-tie"></i> راننده</li>
+            <li onclick="loadSection('factory')"><i class="fas fa-industry"></i> کارخانه</li>
+            <li onclick="loadSection('measureUnit')"><i class="fas fa-ruler"></i> واحد اندازه‌گیری</li>
+            <li onclick="loadSection('pesticide')"><i class="fas fa-flask"></i> انواع سم</li>
+            <li onclick="loadSection('seed')"><i class="fas fa-seedling"></i> انواع بذر</li>
+            <li onclick="loadSection('product')"><i class="fas fa-box"></i> انواع کالا</li>
+            <li onclick="loadSection('paymentReason')"><i class="fas fa-credit-card"></i> انواع پرداخت</li>
+            <li onclick="loadSection('productPrice')"><i class="fas fa-tag"></i> قیمت کالا</li>
+            <li onclick="loadSection('purityPrice')"><i class="fas fa-gem"></i> قیمت عیار</li>
+            <li onclick="loadSection('farmer')"><i class="fas fa-user-farmer"></i> کشاورز</li>
+          </ul>
+        </div>
+
+        <div class="menu-section">
+          <h3><i class="fas fa-cogs"></i> عملیات پیمانکار</h3>
+          <ul>
+            <li onclick="loadSection('factoryPayment')"><i class="fas fa-money-check"></i> واریزی کارخانه</li>
+            <li onclick="loadSection('factorySeed')"><i class="fas fa-seedling"></i> بذر کارخانه</li>
+            <li onclick="loadSection('factoryPesticide')"><i class="fas fa-flask"></i> سم کارخانه</li>
+            <li onclick="loadSection('factorySugar')"><i class="fas fa-candy-cane"></i> شکر کارخانه</li>
+            <li onclick="loadSection('factoryWaste')"><i class="fas fa-apple-alt"></i> تفاله کارخانه</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- محتوای اصلی -->
+      <main class="content">
+        <div id="messageBox" class="message-box"></div>
+        <div id="contentArea" class="content-area">
+          <div class="welcome-message">
+            <h2>به پنل مدیریت هاویر کشت خوش آمدید</h2>
+            <p>لطفاً یک بخش را از منوی سمت راست انتخاب کنید</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="main-script.js"></script>
+</body>
+</html>
